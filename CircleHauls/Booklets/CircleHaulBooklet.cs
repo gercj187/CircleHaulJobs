@@ -173,6 +173,10 @@ namespace CircleHauls.Booklets
                 farName, farInfo.YardID, startInfo.YardID, CargoNames(def.BackCargo),
                 thirdName, thirdInfo?.YardID ?? string.Empty);
 
+            // Angebot gültig bis … (nur auf dem Übersichtsblatt am Brett, solange der Auftrag nicht angenommen ist)
+            if (page == 0 && def.OfferUntilHour >= 0f) // Host entscheidet (im MP kommt -1, wenn er den Verfall aus hat)
+                description += "\n" + Loc.T("offer.until", GameClock.FormatHour(def.OfferUntilHour));
+
             string subKey = thirdInfo != null ? "sub.forward"
                           : def.Variant == CircleHaulVariant.Swap ? "sub.swap" : def.HasOut ? "sub.delivery" : "sub.pickup";
 
