@@ -1,6 +1,6 @@
 {
 	"Id": "CircleHauls",
-	"Version": "1.03.00",
+	"Version": "1.04.00",
 	"DisplayName": "CircleHaulJobs",
 	"Author": "CJ187",
 	"EntryMethod": "CircleHauls.CircleHaulsMain.Load",
