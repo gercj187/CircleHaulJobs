@@ -17,7 +17,7 @@
   </PropertyGroup>
 
   <!-- WICHTIG: Diese DLL darf KEINE Referenz auf MultiplayerAPI.dll haben – sonst scheitert UMMs GetTypes(),
-       wenn die Multiplayer-Mod nicht installiert ist. Der MP-Teil liegt in CircleHauls.Multiplayer.dll. -->
+       wenn die Multiplayer-Mod nicht installiert ist. Der MP-Teil liegt in CircleHauls.MP.dll. -->
   <ItemGroup>
     <!-- macht private Member aus Assembly-CSharp zugreifbar (wie bei PassengerJobs) -->
     <PackageReference Include="Krafs.Publicizer" Version="2.2.1">

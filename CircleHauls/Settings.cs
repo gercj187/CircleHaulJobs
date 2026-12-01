@@ -21,6 +21,9 @@ namespace CircleHauls
 
         // Generierung
         public int MaxJobsPerStation = 2;
+        public int MinCars = 6;
+        public bool OfferExpiry = true;
+        public int OfferExpiryHours = 8;
         /// <summary>Mehr als 20 Wagen kann das Spiel aktuell nicht spawnen.</summary>
         public const int MaxCarsLimit = 20;
         public bool OnlyLicensedJobs = false;
@@ -39,6 +42,8 @@ namespace CircleHauls
 
         public void Draw()
         {
+            CaptureArea();
+
             // Multiplayer: Der Host gibt alles vor – Clients sehen nur diesen einen Hinweis
             if (Multiplayer.MpCompat.IsClientOnly)
             {
@@ -73,6 +78,12 @@ namespace CircleHauls
                     Mathf.RoundToInt(20 * VanillaChance).ToString(CultureInfo.InvariantCulture)));
             MaxJobsPerStation = IntSlider("gui.maxjobs", MaxJobsPerStation, 1, 5,
                 Tip("gui.maxjobs", "tip.maxjobs", MaxJobsPerStation.ToString(CultureInfo.InvariantCulture)));
+            MinCars = IntSlider("gui.mincars", MinCars, 1, MaxCarsLimit,
+                Tip("gui.mincars", "tip.mincars", MinCars.ToString(CultureInfo.InvariantCulture)));
+            OfferExpiry = Toggle(OfferExpiry, "gui.expiry", Tip("gui.expiry", "tip.expiry"));
+            if (OfferExpiry)
+                OfferExpiryHours = IntSlider("gui.expiryhours", OfferExpiryHours, 1, 24,
+                    Tip("gui.expiryhours", "tip.expiryhours", OfferExpiryHours.ToString(CultureInfo.InvariantCulture)));
             OnlyLicensedJobs = Toggle(OnlyLicensedJobs, "gui.licensed", Tip("gui.licensed", "tip.licensed"));
             CombineBaseLicenses = Toggle(CombineBaseLicenses, "gui.combineicon", Tip("gui.combineicon", "tip.combineicon"));
 
@@ -208,6 +219,13 @@ namespace CircleHauls
         /// die lägen sonst über dem Kasten. Stattdessen den Text an TooltipOverlay übergeben,
         /// das ihn per Postfix am Ende von UMMs WindowFunction zeichnet. Danach GUI.tooltip leeren (sonst zeigt UMM ihn doppelt).
         /// </summary>
+        /// <summary>Breite des Settings-Bereichs merken (für die Tooltip-Breite).</summary>
+        private static void CaptureArea()
+        {
+            var r = GUILayoutUtility.GetRect(0f, 0f, GUILayout.ExpandWidth(true));
+            if (Event.current.type == EventType.Repaint && r.width > 50f) TooltipOverlay.SettingsWidth = r.width;
+        }
+
         private static void DrawTooltip()
         {
             if (Event.current.type != EventType.Repaint || string.IsNullOrEmpty(GUI.tooltip)) return;

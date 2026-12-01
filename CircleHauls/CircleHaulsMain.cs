@@ -22,6 +22,12 @@ namespace CircleHauls
             modEntry.OnGUI = entry => Settings.Draw();
             // Multiplayer erst einbinden, wenn alle Mods geladen sind (Ladereihenfolge nicht garantiert)
             modEntry.OnLateUpdate += LateInit;
+            // Ingame-Uhr + Angebots-Verfall
+            modEntry.OnUpdate += (entry, dt) =>
+            {
+                Jobs.GameClock.Tick(dt);
+                Jobs.OfferExpiry.Tick(dt);
+            };
             modEntry.OnSaveGUI = entry => Settings.Save(entry);
 
             // PatchAll genau EINMAL (Performance-Hinweis aus der Community)

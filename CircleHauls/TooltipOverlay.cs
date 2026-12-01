@@ -82,11 +82,18 @@ namespace CircleHauls
         }
 
         /// <summary>Kasten an der Maus (Koordinaten des aktuellen GUI-Bereichs): 460 px breit, schwarz 92 %, 2 px gelbe Linie oben.</summary>
+        /// <summary>Breite des Settings-Bereichs (aus Settings.Draw gemessen) – Tooltip-Breite richtet sich danach.</summary>
+        public static float SettingsWidth;
+
+        /// <summary>
+        /// Kasten an der Maus (Koordinaten des aktuellen GUI-Bereichs).
+        /// Regeln: deckend, 2 px gelbe Linie oben; Breite ≈ 45 % der Settings-Breite (320–560, nie breiter als der Bereich);
+        /// waagerecht links der Maus, sonst rechts, sonst eingeklemmt; senkrecht unter der Maus, sonst darüber;
+        /// immer im Fenster, nie unter dem Mauszeiger.
+        /// </summary>
         public static void Draw(string text, Vector2 mouse, GUIStyle style, Vector2? area = null)
         {
-            const float width = 460f, margin = 4f;
-            var content = new GUIContent(text);
-            float height = style.CalcHeight(content, width);
+            const float margin = 4f, gapX = 16f, gapY = 20f;
 
             // sichtbarer Bereich: UMM-Fenster (lokale Koordinaten) – sonst der Bildschirm
             float maxX, maxY;
@@ -97,16 +104,27 @@ namespace CircleHauls
                 maxX = br.x; maxY = br.y;
             }
 
-            float x = mouse.x + 18f;
-            float y = mouse.y + 12f;
-            if (x + width > maxX - margin) x = mouse.x - width - 8f;   // rechts kein Platz → links von der Maus
-            if (x < margin) x = Mathf.Max(margin, maxX - margin - width);
-            if (y + height > maxY - margin) y = mouse.y - height - 8f; // unten kein Platz → über der Maus
+            float basis = SettingsWidth > 50f ? SettingsWidth : maxX;
+            float width = Mathf.Clamp(basis * 0.45f, 320f, 560f);
+            width = Mathf.Min(width, Mathf.Max(100f, maxX - 2f * margin));
+
+            var content = new GUIContent(text);
+            float height = style.CalcHeight(content, width);
+
+            // waagerecht: links der Maus → rechts der Maus → eingeklemmt
+            float x = mouse.x - gapX - width;
+            if (x < margin) x = mouse.x + gapX;
+            if (x + width > maxX - margin) x = Mathf.Max(margin, maxX - margin - width);
+
+            // senkrecht: unter der Maus → darüber → eingeklemmt (Mauszeiger nie verdeckt, solange Platz ist)
+            float y = mouse.y + gapY;
+            if (y + height > maxY - margin) y = mouse.y - gapY - height;
             if (y < margin) y = margin;
+
             var rect = new Rect(x, y, width, height);
 
             var oldColor = GUI.color;
-            GUI.color = new Color(0f, 0f, 0f, 0.92f);
+            GUI.color = new Color(0.06f, 0.06f, 0.06f, 1f);          // deckend – nichts scheint durch
             GUI.DrawTexture(rect, Texture2D.whiteTexture);
             GUI.color = new Color(1f, 0.8f, 0.3f, 1f);
             GUI.DrawTexture(new Rect(rect.x, rect.y, rect.width, 2f), Texture2D.whiteTexture);
