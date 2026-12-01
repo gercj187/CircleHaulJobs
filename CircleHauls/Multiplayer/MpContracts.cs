@@ -7,7 +7,7 @@ using DV.ThingTypes;
 namespace CircleHauls.Multiplayer
 {
     /// <summary>
-    /// Schnittstelle zur optionalen CircleHauls.MP.dll. Nur primitive Typen bzw. CircleHaulWire,
+    /// Schnittstelle zur optionalen CircleHauls.Multiplayer.dll. Nur primitive Typen bzw. CircleHaulWire,
     /// damit diese (Haupt-)DLL keinerlei Abhängigkeit zur MultiplayerAPI hat.
     /// </summary>
     public interface IMpBridge
@@ -36,7 +36,7 @@ namespace CircleHauls.Multiplayer
         public float OfferUntilHour = -1f;
     }
 
-    /// <summary>Aufrufe aus CircleHauls.MP.dll zurück in die Mod.</summary>
+    /// <summary>Aufrufe aus CircleHauls.Multiplayer.dll zurück in die Mod.</summary>
     public static class MpHooks
     {
         /// <summary>Host: alle laufenden Zugumläufe (für Spieler, die später dazukommen).</summary>

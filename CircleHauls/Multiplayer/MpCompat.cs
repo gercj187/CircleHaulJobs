@@ -9,7 +9,7 @@ namespace CircleHauls.Multiplayer
     /// <summary>
     /// Weiche zur Multiplayer-Mod (AMacro dv-multiplayer).
     ///
-    /// Der gesamte MP-Code liegt in einer EIGENEN DLL (CircleHauls.MP.dll), die nur geladen wird,
+    /// Der gesamte MP-Code liegt in einer EIGENEN DLL (CircleHauls.Multiplayer.dll), die nur geladen wird,
     /// wenn die Multiplayer-Mod aktiv ist. Grund: UMM ruft beim Laden Assembly.GetTypes() auf – enthielte
     /// diese DLL Typen, die von MultiplayerAPI.dll abhängen, würde das ohne installierte Multiplayer-Mod
     /// scheitern (ReflectionTypeLoadException, Mod lädt nicht, Spielkonsole bricht ab).
@@ -19,8 +19,8 @@ namespace CircleHauls.Multiplayer
     /// </summary>
     public static class MpCompat
     {
-        private const string BridgeDll = "CircleHauls.MP.dll";
-        private const string EntryType = "CircleHauls.MP.Entry";
+        private const string BridgeDll = "CircleHauls.Multiplayer.dll";
+        private const string EntryType = "CircleHauls.Multiplayer.Entry";
 
         private static IMpBridge _bridge;
         private static bool _initialized;
@@ -73,7 +73,7 @@ namespace CircleHauls.Multiplayer
             }
         }
 
-        /// <summary>Aufruf aus CircleHauls.MP.Entry.Init: die MP-Brücke meldet sich an.</summary>
+        /// <summary>Aufruf aus CircleHauls.Multiplayer.Entry.Init: die MP-Brücke meldet sich an.</summary>
         public static void Register(IMpBridge bridge) => _bridge = bridge;
 
         internal static void BroadcastJob(CircleHaulJobDefinition def)
