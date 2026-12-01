@@ -153,6 +153,12 @@ namespace CircleHauls.Saving
             def.HomeMachine = home;
             def.OutCargo = outCargo;
             def.BackCargo = backCargo;
+            def.OriginalChain = data.originalChain;
+            if (!save.jobTaken && data.offerRemainingSeconds > 0f && data.originalChain != null)
+            {
+                def.OfferExpiresAt = GameClock.Now + data.offerRemainingSeconds;
+                def.OfferUntilHour = data.offerUntilHour;
+            }
 
             chain.AddJobDefinitionToChain(def);
             chain.FinalizeSetupAndGenerateFirstJob(true);
