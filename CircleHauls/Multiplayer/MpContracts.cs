@@ -7,7 +7,7 @@ using DV.ThingTypes;
 namespace CircleHauls.Multiplayer
 {
     /// <summary>
-    /// Schnittstelle zur optionalen CircleHauls.Multiplayer.dll. Nur primitive Typen bzw. CircleHaulWire,
+    /// Schnittstelle zur optionalen CircleHauls.MP.dll. Nur primitive Typen bzw. CircleHaulWire,
     /// damit diese (Haupt-)DLL keinerlei Abhängigkeit zur MultiplayerAPI hat.
     /// </summary>
     public interface IMpBridge
@@ -33,9 +33,10 @@ namespace CircleHauls.Multiplayer
         public int[] BackCargo = new int[0];
         public int CarCount;
         public bool BackRevealed;
+        public float OfferUntilHour = -1f;
     }
 
-    /// <summary>Aufrufe aus CircleHauls.Multiplayer.dll zurück in die Mod.</summary>
+    /// <summary>Aufrufe aus CircleHauls.MP.dll zurück in die Mod.</summary>
     public static class MpHooks
     {
         /// <summary>Host: alle laufenden Zugumläufe (für Spieler, die später dazukommen).</summary>
@@ -58,6 +59,7 @@ namespace CircleHauls.Multiplayer
             BackCargo = d.BackCargo?.Select(c => (int)c).ToArray() ?? new int[0],
             CarCount = d.CarCount,
             BackRevealed = d.IsRevealed(PlanLeg.Back),
+            OfferUntilHour = d.OfferUntilHour,
         };
 
         /// <summary>Client: Daten vom Host übernehmen und ggf. schon gerenderte Booklets neu zeichnen.</summary>
@@ -81,6 +83,7 @@ namespace CircleHauls.Multiplayer
                 BackCargo = w.BackCargo?.Select(c => (CargoType)c).ToList(),
                 CarCount = w.CarCount,
                 BackRevealedRemote = w.BackRevealed,
+                OfferUntilHour = w.OfferUntilHour,
             };
 
             if (data.StartTrack == null || data.ReturnTrack == null)

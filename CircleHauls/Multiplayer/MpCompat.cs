@@ -9,7 +9,7 @@ namespace CircleHauls.Multiplayer
     /// <summary>
     /// Weiche zur Multiplayer-Mod (AMacro dv-multiplayer).
     ///
-    /// Der gesamte MP-Code liegt in einer EIGENEN DLL (CircleHauls.Multiplayer.dll), die nur geladen wird,
+    /// Der gesamte MP-Code liegt in einer EIGENEN DLL (CircleHauls.MP.dll), die nur geladen wird,
     /// wenn die Multiplayer-Mod aktiv ist. Grund: UMM ruft beim Laden Assembly.GetTypes() auf – enthielte
     /// diese DLL Typen, die von MultiplayerAPI.dll abhängen, würde das ohne installierte Multiplayer-Mod
     /// scheitern (ReflectionTypeLoadException, Mod lädt nicht, Spielkonsole bricht ab).
@@ -17,10 +17,10 @@ namespace CircleHauls.Multiplayer
     /// Grundsatz (wie dv-multiplayer selbst): Der Host ist autoritativ. Nur er erzeugt Aufträge, ersetzt
     /// Vanilla-Ketten, speichert und gibt die Einstellungen vor.
     /// </summary>
-    internal static class MpCompat
+    public static class MpCompat
     {
-        private const string BridgeDll = "CircleHauls.Multiplayer.dll";
-        private const string BridgeType = "CircleHauls.Multiplayer.MpBridge";
+        private const string BridgeDll = "CircleHauls.MP.dll";
+        private const string EntryType = "CircleHauls.MP.Entry";
 
         private static IMpBridge _bridge;
         private static bool _initialized;
@@ -61,7 +61,8 @@ namespace CircleHauls.Multiplayer
             try
             {
                 var asm = Assembly.LoadFrom(path);
-                _bridge = (IMpBridge)Activator.CreateInstance(asm.GetType(BridgeType, true));
+                asm.GetType(EntryType, true).GetMethod("Init", BindingFlags.Public | BindingFlags.Static).Invoke(null, null);
+                if (_bridge == null) throw new Exception("MP-DLL hat sich nicht angemeldet");
                 _bridge.Init(modEntry.Info.Id);
                 CircleHaulsMain.Log("Multiplayer erkannt – Synchronisierung aktiv");
             }
@@ -72,21 +73,24 @@ namespace CircleHauls.Multiplayer
             }
         }
 
-        public static void BroadcastJob(CircleHaulJobDefinition def)
+        /// <summary>Aufruf aus CircleHauls.MP.Entry.Init: die MP-Brücke meldet sich an.</summary>
+        public static void Register(IMpBridge bridge) => _bridge = bridge;
+
+        internal static void BroadcastJob(CircleHaulJobDefinition def)
         {
             if (_bridge == null || def?.job == null) return;
             try { _bridge.BroadcastJob(MpHooks.ToWire(def.ToData())); }
             catch (Exception ex) { CircleHaulsMain.Warning($"MP: Auftrag {def.job.ID} nicht gesendet: {ex.Message}"); }
         }
 
-        public static void BroadcastReveal(string jobId)
+        internal static void BroadcastReveal(string jobId)
         {
             if (_bridge == null || jobId == null) return;
             try { _bridge.BroadcastReveal(jobId); }
             catch (Exception ex) { CircleHaulsMain.Warning($"MP: Container-Status {jobId} nicht gesendet: {ex.Message}"); }
         }
 
-        public static void BroadcastRemove(string jobId)
+        internal static void BroadcastRemove(string jobId)
         {
             if (_bridge == null || jobId == null) return;
             try { _bridge.BroadcastRemove(jobId); }
