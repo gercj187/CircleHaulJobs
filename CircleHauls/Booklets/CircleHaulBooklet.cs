@@ -133,6 +133,25 @@ namespace CircleHauls.Booklets
 
         // ---------------------------------------------------------------- Seiten
 
+        /// <summary>Masse (kg) der schwersten Fahrt des Zugumlaufs – leer, mit Hinfracht oder mit Rückfracht.</summary>
+        internal static float MaxTrainMass(List<Car_data> cars, CircleHaulData def)
+        {
+            if (cars == null || cars.Count == 0) return 0f;
+            float Leg(List<CargoType> cargo)
+            {
+                float sum = 0f;
+                for (int i = 0; i < cars.Count; i++)
+                {
+                    var cg = cargo != null && i < cargo.Count ? cargo[i] : CargoType.None;
+                    // pro Wagen rechnen: CargoType.None nie an Spielfunktionen übergeben
+                    sum += C.GetCarsTotalMass(new List<Car_data> { cars[i] },
+                        cg == CargoType.None ? null : new List<CargoType> { cg });
+                }
+                return sum;
+            }
+            return Mathf.Max(Leg(null), Mathf.Max(Leg(def?.OutCargo), Leg(def?.BackCargo)));
+        }
+
         private static TemplatePaperData CreateOverview(Ctx c, int page, int total)
         {
             var job = c.Job;
@@ -146,7 +165,9 @@ namespace CircleHauls.Booklets
 
             string timeBonus = job.timeLimit > 0f ? $"{Mathf.FloorToInt(job.timeLimit / 60f)} min" : C.NO_BONUS_TIME_LIMIT_STR;
             string length = $"{C.GetCarsTotalLength(c.Cars).ToString("N1", LocalizationAPI.CC)} m";
-            string mass = $"{(C.GetCarsTotalMass(c.Cars, display) * 0.001f).ToString("N1", LocalizationAPI.CC)} t";
+            // Zugmasse: die SCHWERSTE aller Fahrten (Hinfahrt, Rückfahrt bzw. B → C, Leerfahrt) –
+            // damit man die Lok nicht für die leichte erste Fahrt aussucht und auf der Rückfahrt hängen bleibt
+            string mass = $"{(MaxTrainMass(c.Cars, def) * 0.001f).ToString("N1", LocalizationAPI.CC)} t";
             string value = $"${(C.GetTrainValue(c.Cars, display) / 1_000_000f).ToString("N2", LocalizationAPI.CC)}m";
             string payment = job.basePayment.ToString("N0", LocalizationAPI.CC);
 
