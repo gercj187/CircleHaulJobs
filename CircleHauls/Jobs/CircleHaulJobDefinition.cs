@@ -50,6 +50,11 @@ namespace CircleHauls.Jobs
         public List<CargoType> OutCargo;          // Fracht pro Wagen auf der Hinfahrt (None = leer)
         public List<CargoType> BackCargo;         // Fracht pro Wagen auf der Rückfahrt (None = leer)
 
+        // Angebots-Verfall
+        public double OfferExpiresAt;             // GameClock-Sekunden, 0 = verfällt nicht
+        public float OfferUntilHour = -1f;        // Ingame-Uhrzeit fürs Übersichtsblatt, -1 = unbekannt
+        public JobChainSaveData OriginalChain;    // ursprünglicher Vanilla-Auftrag (zum Zurückverwandeln)
+
         public static bool AnyCargo(List<CargoType> list) => list != null && list.Any(c => c != CargoType.None);
 
         public bool HasOut => AnyCargo(OutCargo);
@@ -72,6 +77,7 @@ namespace CircleHauls.Jobs
             BackCargo = BackCargo,
             CarCount = Cars?.Count ?? 0,
             BackRevealedSource = () => BackRevealed,
+            OfferUntilHour = OfferExpiresAt > 0 ? OfferUntilHour : -1f,
         };
 
         public override void GenerateJob(Station jobOriginStation, float timeLimit = 0f, float initialWage = 0f,
@@ -103,17 +109,22 @@ namespace CircleHauls.Jobs
                 else
                 {
                     var type = step.Kind == PlanKind.Load ? WarehouseTaskType.Loading : WarehouseTaskType.Unloading;
-                    // eine WarehouseTask pro Frachtart, nur mit den Wagen, die sie betrifft (fehlende Container: kein Wagen)
+                    // eine WarehouseTask pro Frachtart, nur mit den Wagen, die sie betrifft (fehlende Container: kein Wagen).
+                    // Wie bei Vanilla PARALLEL zusammengefasst: dann sind alle gleichzeitig am Lagergleis aktiv und
+                    // ein Durchlauf der Lademaschine be-/entlädt alle Frachten – nicht jede Fracht einzeln.
+                    var stepTasks = new List<Task>();
                     foreach (var cargo in step.CargoPerCar.Where(c => c != CargoType.None).Distinct())
                     {
                         var subset = Cars.Where((c, idx) => step.CargoPerCar[idx] == cargo).ToList();
                         float amount = subset.Sum(c => c.capacity);
                         var wt = new WarehouseTask(subset, type, step.Machine, cargo, amount, 0L, false);
-                        tasks.Add(wt);
+                        stepTasks.Add(wt);
                         // Hinfahrt: aufgedeckt nach dem Entladen in B, Rückfahrt: nach dem Beladen in B
                         if (step.Leg == PlanLeg.Out && step.Kind == PlanKind.Unload) _revealOutTasks.Add(wt);
                         if (step.Leg == PlanLeg.Back && step.Kind == PlanKind.Load) _revealBackTasks.Add(wt);
                     }
+                    if (stepTasks.Count == 1) tasks.Add(stepTasks[0]);
+                    else if (stepTasks.Count > 1) tasks.Add(new ParallelTasks(stepTasks, 0L, false));
                 }
             }
 
@@ -245,7 +256,10 @@ namespace CircleHauls.Jobs
                 StartTrack.ID.FullID, ReturnTrack.ID.FullID,
                 FarUnloadMachine?.ID, FarLoadMachine?.ID, HomeMachine?.ID,
                 OutCargo?.Select(c => (int)c).ToArray(), BackCargo?.Select(c => (int)c).ToArray(),
-                0, null);
+                0, null,
+                OfferExpiresAt > 0 ? (float)System.Math.Max(1.0, OfferExpiresAt - GameClock.Now) : 0f,
+                OfferExpiresAt > 0 ? OfferUntilHour : -1f,
+                OriginalChain);
         }
     }
 
@@ -265,11 +279,17 @@ namespace CircleHauls.Jobs
         public int cargoType;
         public string farMachineId;
 
+        // Angebots-Verfall (ältere Spielstände: 0 / null → verfällt nicht)
+        public float offerRemainingSeconds;
+        public float offerUntilHour;
+        public JobChainSaveData originalChain;
+
         [Newtonsoft.Json.JsonConstructor]
         public CircleHaulJobDefinitionData(float timeLimitForJob, float initialWage, string stationId, string originStationId,
             string destinationStationId, int requiredLicenses, string[] transportCarGuids, int variant,
             string startTrackId, string returnTrackId, string farUnloadMachineId, string farLoadMachineId, string homeMachineId,
-            int[] outCargo, int[] backCargo, int cargoType, string farMachineId)
+            int[] outCargo, int[] backCargo, int cargoType, string farMachineId,
+            float offerRemainingSeconds = 0f, float offerUntilHour = -1f, JobChainSaveData originalChain = null)
             : base(timeLimitForJob, initialWage, stationId, originStationId, destinationStationId, requiredLicenses)
         {
             this.transportCarGuids = transportCarGuids;
@@ -283,6 +303,9 @@ namespace CircleHauls.Jobs
             this.backCargo = backCargo;
             this.cargoType = cargoType;
             this.farMachineId = farMachineId;
+            this.offerRemainingSeconds = offerRemainingSeconds;
+            this.offerUntilHour = offerUntilHour;
+            this.originalChain = originalChain;
         }
     }
 }

@@ -251,15 +251,19 @@ namespace CircleHauls.Jobs
             int count = cars.Count;
             float trainLength = CarSpawner.Instance.GetTotalCarsLength(cars, true);
 
-            // Am Ende immer auf ein Abstellgleis (Storage) in A – notfalls das Startgleis
+            // Ankommende Züge enden IMMER auf einem Einfahrgleis (I) in A – nie auf S-Gleisen.
+            // Ist keins frei, trotzdem das I-Gleis mit dem meisten Platz (Persistenz-Mods erlauben das Ausweichen auf I/O).
             var yto = YardTracksOrganizer.Instance;
-            var returnCandidates = yto.FilterOutTracksWithoutRequiredFreeSpace(
-                scA.logicStation.yard.StorageTracks.Where(t => t != startTrack).ToList(), trainLength);
-            // Volle Bahnhöfe (z. B. mit Persistenz-Mods): notfalls zurück aufs Startgleis – das wird mit der Abfahrt frei
-            var returnTrack = returnCandidates.Count > 0 ? Pick(returnCandidates) : startTrack;
-            if (returnTrack == null) { PopulateWhy = "kein Rückgleis in " + scA.stationInfo.YardID; return null; }
-            if (returnCandidates.Count == 0)
-                CircleHaulsMain.Log($"Kein freies Abstellgleis in {scA.stationInfo.YardID} – Rückkehr aufs Startgleis {startTrack.ID}");
+            var inTracks = scA.logicStation.yard.TransferInTracks.Where(t => t != null).ToList();
+            if (inTracks.Count == 0) { PopulateWhy = "kein Einfahrgleis (I) in " + scA.stationInfo.YardID; return null; }
+            var returnCandidates = yto.FilterOutTracksWithoutRequiredFreeSpace(inTracks.Where(t => t != startTrack).ToList(), trainLength);
+            Track returnTrack;
+            if (returnCandidates.Count > 0) returnTrack = Pick(returnCandidates);
+            else
+            {
+                returnTrack = inTracks.OrderByDescending(t => yto.GetFreeSpaceOnTrack(t)).First();
+                CircleHaulsMain.Log($"Kein freies Einfahrgleis in {scA.stationInfo.YardID} – Rückkehr auf {returnTrack.ID} (meisten Platz)");
+            }
 
             var carTypes = liveries.Select(l => l.parentType).Where(t => t != null).Distinct().ToList();
             if (!LicensesOk(spec, outCargo, backCargo, carTypes, count, out var licenseFlags))

@@ -25,6 +25,7 @@ namespace CircleHauls.Jobs
         public List<CargoType> OutCargo;
         public List<CargoType> BackCargo;
         public int CarCount;
+        public float OfferUntilHour = -1f;        // Angebot gültig bis (Ingame-Uhrzeit), -1 = ohne
 
         /// <summary>Host: live aus den Tasks. Client: Flag aus dem Paket.</summary>
         public Func<bool> BackRevealedSource;

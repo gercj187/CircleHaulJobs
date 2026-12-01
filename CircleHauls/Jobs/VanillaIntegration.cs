@@ -83,6 +83,11 @@ namespace CircleHauls.Jobs
                     return;
                 }
 
+                // Ursprünglichen Auftrag merken – verfällt das Angebot, wird er wiederhergestellt
+                var firstCars = (defs[0] as StaticTransportJobDefinition)?.carsToTransport
+                                ?? (defs[0] as StaticEmptyHaulJobDefinition)?.carsToTransport;
+                OfferExpiry.Start(def, OfferExpiry.Capture(defs, firstCars));
+
                 // Kette ersetzen – Verknüpfung, Reservierungen und Events macht FinalizeSetup danach selbst
                 foreach (var old in defs.ToList()) UnityEngine.Object.Destroy(old);
                 defs.Clear();
@@ -142,6 +147,7 @@ namespace CircleHauls.Jobs
                 // Güterzug UND alle Folgeaufträge (z. B. Rangier-Entladen in B) fallen weg –
                 // der Zugumlauf entlädt selbst und bringt die Wagen zurück
                 var dropped = chain.jobChain.Skip(idx).ToList();
+                OfferExpiry.Start(def, OfferExpiry.Capture(dropped, fh.carsToTransport));
                 foreach (var old in dropped)
                 {
                     if (chain.jobDefToCurrentlyReservedTracks.TryGetValue(old, out var oldRes))
@@ -191,6 +197,8 @@ namespace CircleHauls.Jobs
             var cargo = fh.transportedCargoPerCar;
             if (cars == null || cargo == null || cars.Count == 0 || cargo.Count != cars.Count || fh.startingTrack == null)
                 return Fail<CircleHaulJobDefinition>("Güterzug ohne Wagen/Fracht/Startgleis");
+            if (cars.Count < CircleHaulsMain.Settings.MinCars)
+                return Fail<CircleHaulJobDefinition>($"nur {cars.Count} Wagen (Minimum {CircleHaulsMain.Settings.MinCars})");
 
             var scA = StationController.GetStationByYardID(fh.chainData.chainOriginYardId);
             var scB = StationController.GetStationByYardID(fh.chainData.chainDestinationYardId);
@@ -257,6 +265,7 @@ namespace CircleHauls.Jobs
             var s = CircleHaulsMain.Settings;
             var cars = eh.carsToTransport;
             if (cars == null || cars.Count == 0 || eh.startingTrack == null) return Fail<CircleHaulJobDefinition>("Leerfahrt ohne Wagen/Startgleis");
+            if (cars.Count < s.MinCars) return Fail<CircleHaulJobDefinition>($"nur {cars.Count} Wagen (Minimum {s.MinCars})");
 
             var scA = StationController.GetStationByYardID(eh.startingTrack.ID.yardId);
             if (scA == null) return Fail<CircleHaulJobDefinition>($"Bahnhof {eh.startingTrack.ID.yardId} unbekannt");
