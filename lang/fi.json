@@ -58,5 +58,12 @@
   "tip.debug": "Kirjoittaa yksityiskohtaisia viestejä UMM-lokiin (tehtävät, muunnokset, moninpeli).\n• Kytke päälle vain testatessa",
   "tip.staysvanilla": "pysyy tavallisena tehtävänä",
   "gui.combineicon": "Yhdistetty kuvake peruslisensseille",
-  "tip.combineicon": "Näyttää vaihtotyön, logistisen kuljetuksen ja rahtikuljetuksen YHTENÄ kuvakkeena (DVHR S|L|F) kansilehdellä.\n• Säästää kaksi lisenssipaikkaa kansilehdellä\n• \"Hylätty\"-lehti näyttää edelleen kaikki kolme erikseen, joten näet mikä puuttuu"
+  "tip.combineicon": "Näyttää vaihtotyön, logistisen kuljetuksen ja rahtikuljetuksen YHTENÄ kuvakkeena (DVHR S|L|F) kansilehdellä.\n• Säästää kaksi lisenssipaikkaa kansilehdellä\n• \"Hylätty\"-lehti näyttää edelleen kaikki kolme erikseen, joten näet mikä puuttuu",
+  "gui.expiry": "Tarjoukset vanhenevat",
+  "tip.expiry": "Ottamattomat Circle Haul -tarjoukset vanhenevat säädettävän pelituntimäärän jälkeen.\n• Tehtävästä tulee taas alkuperäinen tavallinen tehtävä samoilla vaunuilla\n• Tarjouslehti näyttää, mihin asti se on voimassa\n• Otetut tehtävät eivät koskaan vanhene",
+  "gui.expiryhours": "Tarjous voimassa (pelitunteja)",
+  "tip.expiryhours": "Kuinka kauan Circle Haul -tarjous pysyy taululla.\n• Nyt: {0} h peliaikaa\n• Nukkuminen / ajan kelaus lasketaan mukaan",
+  "offer.until": "Tarjous voimassa klo {0} asti.",
+  "gui.mincars": "Vaunujen vähimmäismäärä tehtävää kohden",
+  "tip.mincars": "Tavallisista tehtävistä, joissa on vähemmän vaunuja, ei koskaan tule Circle Haulia.\n• Nyt: vähintään {0} vaunua"
 }

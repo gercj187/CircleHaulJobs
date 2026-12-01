@@ -58,5 +58,12 @@
   "tip.debug": "Zapisuje podrobné zprávy do logu UMM (zakázky, převody, multiplayer).\n• Zapínej jen pro testování",
   "tip.staysvanilla": "zůstane běžnou zakázkou",
   "gui.combineicon": "Kombinovaná ikona základních licencí",
-  "tip.combineicon": "Zobrazí Posun, Logistickou přepravu a Nákladní přepravu jako JEDNU ikonu (DVHR S|L|F) na titulní straně.\n• Ušetří dvě licenční pole na titulní straně\n• List „Zamítnuto“ dál uvádí všechny tři zvlášť, takže je vidět, která chybí"
+  "tip.combineicon": "Zobrazí Posun, Logistickou přepravu a Nákladní přepravu jako JEDNU ikonu (DVHR S|L|F) na titulní straně.\n• Ušetří dvě licenční pole na titulní straně\n• List „Zamítnuto“ dál uvádí všechny tři zvlášť, takže je vidět, která chybí",
+  "gui.expiry": "Nabídky vyprší",
+  "tip.expiry": "Nepřijaté nabídky Circle Haul vyprší po nastavitelném počtu herních hodin.\n• Zakázka se opět stane původní běžnou zakázkou se stejnými vozy\n• List nabídky ukazuje, do kdy platí\n• Přijaté zakázky nikdy nevyprší",
+  "gui.expiryhours": "Nabídka platí (herní hodiny)",
+  "tip.expiryhours": "Jak dlouho zůstane nabídka Circle Haul na tabuli.\n• Nyní: {0} h herního času\n• Spánek / přetočení času se počítá",
+  "offer.until": "Nabídka platí do {0}.",
+  "gui.mincars": "Minimální počet vozů v zakázce",
+  "tip.mincars": "Běžné zakázky s menším počtem vozů se nikdy nestanou Circle Haul.\n• Nyní: alespoň {0} vozů"
 }

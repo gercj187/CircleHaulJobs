@@ -58,5 +58,12 @@
   "tip.debug": "UMM günlüğüne ayrıntılı mesajlar yazar (işler, dönüşümler, çok oyunculu).\n• Yalnızca test için açın",
   "tip.staysvanilla": "normal iş kalır",
   "gui.combineicon": "Temel lisanslar için birleşik simge",
-  "tip.combineicon": "Manevra, Lojistik taşıma ve Yük taşıma lisanslarını kapakta TEK simge (DVHR S|L|F) olarak gösterir.\n• Kapakta iki lisans alanı kazandırır\n• \"Reddedildi\" sayfası üçünü de ayrı ayrı göstermeye devam eder, böylece hangisinin eksik olduğu görülür"
+  "tip.combineicon": "Manevra, Lojistik taşıma ve Yük taşıma lisanslarını kapakta TEK simge (DVHR S|L|F) olarak gösterir.\n• Kapakta iki lisans alanı kazandırır\n• \"Reddedildi\" sayfası üçünü de ayrı ayrı göstermeye devam eder, böylece hangisinin eksik olduğu görülür",
+  "gui.expiry": "Teklifler sona erer",
+  "tip.expiry": "Alınmayan Circle Haul teklifleri ayarlanabilir oyun saati sonra sona erer.\n• İş, aynı vagonlarla yeniden orijinal normal işe dönüşür\n• Teklif sayfası ne zamana kadar geçerli olduğunu gösterir\n• Alınmış işler asla sona ermez",
+  "gui.expiryhours": "Teklif geçerliliği (oyun saati)",
+  "tip.expiryhours": "Bir Circle Haul teklifinin panoda ne kadar kaldığı.\n• Şu an: {0} sa oyun zamanı\n• Uyku / zaman atlatma da sayılır",
+  "offer.until": "Teklif {0} saatine kadar geçerli.",
+  "gui.mincars": "İş başına en az vagon",
+  "tip.mincars": "Daha az vagonlu normal işler asla Circle Haul olmaz.\n• Şu an: en az {0} vagon"
 }

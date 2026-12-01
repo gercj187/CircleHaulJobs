@@ -58,5 +58,12 @@
   "tip.debug": "Zapisuje szczegółowe komunikaty w dzienniku UMM (zlecenia, przekształcenia, multiplayer).\n• Włączaj tylko do testów",
   "tip.staysvanilla": "zostaje zwykłym zleceniem",
   "gui.combineicon": "Wspólna ikona licencji podstawowych",
-  "tip.combineicon": "Pokazuje Manewry, Przewóz logistyczny i Przewóz towarów jako JEDNĄ ikonę (DVHR S|L|F) na okładce.\n• Oszczędza dwa pola licencji na okładce\n• Kartka „Odrzucono” nadal pokazuje wszystkie trzy osobno, więc widać, której brakuje"
+  "tip.combineicon": "Pokazuje Manewry, Przewóz logistyczny i Przewóz towarów jako JEDNĄ ikonę (DVHR S|L|F) na okładce.\n• Oszczędza dwa pola licencji na okładce\n• Kartka „Odrzucono” nadal pokazuje wszystkie trzy osobno, więc widać, której brakuje",
+  "gui.expiry": "Oferty wygasają",
+  "tip.expiry": "Nieprzyjęte oferty Circle Haul wygasają po ustawionej liczbie godzin gry.\n• Zlecenie znów staje się pierwotnym zwykłym zleceniem z tymi samymi wagonami\n• Kartka oferty pokazuje, do kiedy jest ważna\n• Przyjęte zlecenia nigdy nie wygasają",
+  "gui.expiryhours": "Oferta ważna (godziny gry)",
+  "tip.expiryhours": "Jak długo oferta Circle Haul wisi na tablicy.\n• Obecnie: {0} h czasu gry\n• Sen / przewijanie czasu też się liczy",
+  "offer.until": "Oferta ważna do {0}.",
+  "gui.mincars": "Minimalna liczba wagonów w zleceniu",
+  "tip.mincars": "Zwykłe zlecenia z mniejszą liczbą wagonów nigdy nie stają się Circle Haul.\n• Obecnie: co najmniej {0} wagonów"
 }

@@ -58,5 +58,12 @@
   "tip.debug": "Writes detailed messages to the UMM log (created jobs, conversions, multiplayer).\n• Only turn on for testing",
   "tip.staysvanilla": "stays a normal job",
   "gui.combineicon": "Combined icon for the basic licenses",
-  "tip.combineicon": "Shows Shunting, Logistical Haul and Freight Haul as ONE icon (DVHR S|L|F) on the job cover.\n• Saves two license slots on the cover\n• The \"Denied\" sheet still lists all three separately, so you can see which one is missing"
+  "tip.combineicon": "Shows Shunting, Logistical Haul and Freight Haul as ONE icon (DVHR S|L|F) on the job cover.\n• Saves two license slots on the cover\n• The \"Denied\" sheet still lists all three separately, so you can see which one is missing",
+  "gui.expiry": "Offers expire",
+  "tip.expiry": "Circle Haul offers that are not taken expire after a set number of in-game hours.\n• The job turns back into the original normal job with the same cars\n• The offer sheet shows until when it is available\n• Jobs already taken never expire",
+  "gui.expiryhours": "Offer valid for (in-game hours)",
+  "tip.expiryhours": "How long a Circle Haul offer stays on the job board.\n• Currently: {0} h in-game time\n• Sleeping / skipping time counts too",
+  "offer.until": "Offer valid until {0}.",
+  "gui.mincars": "Minimum cars per job",
+  "tip.mincars": "Normal jobs with fewer cars never become a Circle Haul.\n• Currently: at least {0} cars"
 }

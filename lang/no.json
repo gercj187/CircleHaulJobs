@@ -58,5 +58,12 @@
   "tip.debug": "Skriver detaljerte meldinger i UMM-loggen (oppdrag, omgjøringer, flerspiller).\n• Slå bare på ved testing",
   "tip.staysvanilla": "forblir vanlig oppdrag",
   "gui.combineicon": "Kombinert ikon for grunnlisensene",
-  "tip.combineicon": "Viser Skifting, Logistisk transport og Godstransport som ETT ikon (DVHR S|L|F) på forsiden.\n• Sparer to lisensfelt på forsiden\n• \"Avvist\"-arket viser fortsatt alle tre hver for seg, så man ser hvilken som mangler"
+  "tip.combineicon": "Viser Skifting, Logistisk transport og Godstransport som ETT ikon (DVHR S|L|F) på forsiden.\n• Sparer to lisensfelt på forsiden\n• \"Avvist\"-arket viser fortsatt alle tre hver for seg, så man ser hvilken som mangler",
+  "gui.expiry": "Tilbud utløper",
+  "tip.expiry": "Circle Haul-tilbud som ikke tas, utløper etter et innstillbart antall spilltimer.\n• Oppdraget blir igjen det opprinnelige vanlige oppdraget med de samme vognene\n• Tilbudsarket viser hvor lenge det gjelder\n• Påtatte oppdrag utløper aldri",
+  "gui.expiryhours": "Tilbud gjelder (spilltimer)",
+  "tip.expiryhours": "Hvor lenge et Circle Haul-tilbud blir på tavlen.\n• Nå: {0} t spilltid\n• Søvn / spoling av tid teller med",
+  "offer.until": "Tilbudet gjelder til kl. {0}.",
+  "gui.mincars": "Minste antall vogner per oppdrag",
+  "tip.mincars": "Vanlige oppdrag med færre vogner blir aldri en Circle Haul.\n• Nå: minst {0} vogner"
 }

@@ -58,5 +58,12 @@
   "tip.debug": "Részletes üzeneteket ír az UMM naplóba (munkák, átalakítások, többjátékos mód).\n• Csak teszteléshez kapcsold be",
   "tip.staysvanilla": "normál munka marad",
   "gui.combineicon": "Közös ikon az alapengedélyekhez",
-  "tip.combineicon": "A tolatást, a logisztikai szállítást és a teherszállítást EGY ikonként (DVHR S|L|F) mutatja a borítón.\n• Két engedélyhelyet takarít meg a borítón\n• Az „Elutasítva” lap továbbra is külön mutatja mindhármat, így látszik, melyik hiányzik"
+  "tip.combineicon": "A tolatást, a logisztikai szállítást és a teherszállítást EGY ikonként (DVHR S|L|F) mutatja a borítón.\n• Két engedélyhelyet takarít meg a borítón\n• Az „Elutasítva” lap továbbra is külön mutatja mindhármat, így látszik, melyik hiányzik",
+  "gui.expiry": "Az ajánlatok lejárnak",
+  "tip.expiry": "A nem elvállalt Circle Haul ajánlatok beállítható számú játékóra után lejárnak.\n• A munka újra az eredeti normál munka lesz ugyanazokkal a kocsikkal\n• Az ajánlati lap mutatja, meddig érvényes\n• Az elvállalt munkák sosem járnak le",
+  "gui.expiryhours": "Ajánlat érvényes (játékóra)",
+  "tip.expiryhours": "Meddig marad egy Circle Haul ajánlat a táblán.\n• Most: {0} óra játékidő\n• Az alvás / időugrás is beszámít",
+  "offer.until": "Az ajánlat {0}-ig érvényes.",
+  "gui.mincars": "Kocsik minimális száma munkánként",
+  "tip.mincars": "A kevesebb kocsis normál munkákból sosem lesz Circle Haul.\n• Most: legalább {0} kocsi"
 }

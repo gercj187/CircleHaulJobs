@@ -58,5 +58,12 @@
   "tip.debug": "Schreibt ausführliche Meldungen ins UMM-Log (erzeugte Aufträge, Umwandlungen, Multiplayer).\n• Nur zum Testen einschalten",
   "tip.staysvanilla": "bleibt normaler Auftrag",
   "gui.combineicon": "Kombi-Icon für die Grundlizenzen",
-  "tip.combineicon": "Zeigt Rangieren, Logistik und Güterverkehr als EIN Icon (DVHR S|L|F) auf dem Deckblatt.\n• Spart zwei Lizenzfelder auf dem Deckblatt\n• Das „Abgelehnt“-Blatt listet alle drei weiterhin einzeln – man sieht also, welche fehlt"
+  "tip.combineicon": "Zeigt Rangieren, Logistik und Güterverkehr als EIN Icon (DVHR S|L|F) auf dem Deckblatt.\n• Spart zwei Lizenzfelder auf dem Deckblatt\n• Das „Abgelehnt“-Blatt listet alle drei weiterhin einzeln – man sieht also, welche fehlt",
+  "gui.expiry": "Angebote verfallen",
+  "tip.expiry": "Nicht angenommene Zugumlauf-Angebote verfallen nach einer einstellbaren Zahl an Ingame-Stunden.\n• Der Auftrag wird wieder der ursprüngliche normale Auftrag mit denselben Wagen\n• Das Übersichtsblatt zeigt, bis wann das Angebot gilt\n• Angenommene Aufträge verfallen nie",
+  "gui.expiryhours": "Angebot gültig (Ingame-Stunden)",
+  "tip.expiryhours": "Wie lange ein Zugumlauf-Angebot am Auftragsbrett bleibt.\n• Aktuell: {0} h Ingame-Zeit\n• Schlafen / Zeit vorspulen zählt mit",
+  "offer.until": "Angebot gültig bis {0} Uhr.",
+  "gui.mincars": "Mindestanzahl Wagen pro Auftrag",
+  "tip.mincars": "Normale Aufträge mit weniger Wagen werden nie zum Zugumlauf.\n• Aktuell: mindestens {0} Wagen"
 }

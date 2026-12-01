@@ -58,5 +58,12 @@
   "tip.debug": "Écrit des messages détaillés dans le journal UMM (missions créées, conversions, multijoueur).\n• À activer seulement pour les tests",
   "tip.staysvanilla": "reste une mission normale",
   "gui.combineicon": "Icône combinée pour les licences de base",
-  "tip.combineicon": "Affiche Manœuvre, Transport logistique et Transport de fret en UNE icône (DVHR S|L|F) sur la couverture.\n• Libère deux emplacements de licence sur la couverture\n• La feuille « Refusé » liste toujours les trois séparément, pour voir laquelle manque"
+  "tip.combineicon": "Affiche Manœuvre, Transport logistique et Transport de fret en UNE icône (DVHR S|L|F) sur la couverture.\n• Libère deux emplacements de licence sur la couverture\n• La feuille « Refusé » liste toujours les trois séparément, pour voir laquelle manque",
+  "gui.expiry": "Les offres expirent",
+  "tip.expiry": "Les offres Circle Haul non prises expirent après un nombre réglable d'heures de jeu.\n• La mission redevient la mission normale d'origine avec les mêmes wagons\n• La feuille d'offre indique jusqu'à quand elle est valable\n• Les missions déjà prises n'expirent jamais",
+  "gui.expiryhours": "Offre valable (heures de jeu)",
+  "tip.expiryhours": "Durée pendant laquelle une offre Circle Haul reste au tableau.\n• Actuellement : {0} h de jeu\n• Dormir / avancer le temps compte aussi",
+  "offer.until": "Offre valable jusqu'à {0}.",
+  "gui.mincars": "Nombre minimal de wagons par mission",
+  "tip.mincars": "Les missions normales avec moins de wagons ne deviennent jamais un Circle Haul.\n• Actuellement : au moins {0} wagons"
 }

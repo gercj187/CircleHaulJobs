@@ -58,5 +58,12 @@
   "tip.debug": "Scrie mesaje detaliate în jurnalul UMM (misiuni, conversii, multiplayer).\n• Activează doar pentru teste",
   "tip.staysvanilla": "rămâne misiune normală",
   "gui.combineicon": "Pictogramă combinată pentru licențele de bază",
-  "tip.combineicon": "Afișează Manevra, Transportul logistic și Transportul de marfă ca O SINGURĂ pictogramă (DVHR S|L|F) pe copertă.\n• Economisește două locuri de licență pe copertă\n• Foaia „Respins” le listează în continuare pe toate trei separat, ca să vezi care lipsește"
+  "tip.combineicon": "Afișează Manevra, Transportul logistic și Transportul de marfă ca O SINGURĂ pictogramă (DVHR S|L|F) pe copertă.\n• Economisește două locuri de licență pe copertă\n• Foaia „Respins” le listează în continuare pe toate trei separat, ca să vezi care lipsește",
+  "gui.expiry": "Ofertele expiră",
+  "tip.expiry": "Ofertele Circle Haul neacceptate expiră după un număr reglabil de ore de joc.\n• Misiunea redevine misiunea normală inițială cu aceleași vagoane\n• Foaia ofertei arată până când este valabilă\n• Misiunile acceptate nu expiră niciodată",
+  "gui.expiryhours": "Ofertă valabilă (ore de joc)",
+  "tip.expiryhours": "Cât timp rămâne o ofertă Circle Haul la panou.\n• Acum: {0} h de joc\n• Somnul / derularea timpului contează",
+  "offer.until": "Ofertă valabilă până la {0}.",
+  "gui.mincars": "Număr minim de vagoane pe misiune",
+  "tip.mincars": "Misiunile normale cu mai puține vagoane nu devin niciodată Circle Haul.\n• Acum: cel puțin {0} vagoane"
 }

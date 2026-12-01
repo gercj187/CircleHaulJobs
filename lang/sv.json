@@ -58,5 +58,12 @@
   "tip.debug": "Skriver detaljerade meddelanden i UMM-loggen (uppdrag, omvandlingar, multiplayer).\n• Slå bara på vid test",
   "tip.staysvanilla": "förblir vanligt uppdrag",
   "gui.combineicon": "Kombinerad ikon för grundlicenserna",
-  "tip.combineicon": "Visar Växling, Logistisk transport och Godstransport som EN ikon (DVHR S|L|F) på framsidan.\n• Sparar två licensfält på framsidan\n• Bladet \"Nekad\" visar fortfarande alla tre separat, så man ser vilken som saknas"
+  "tip.combineicon": "Visar Växling, Logistisk transport och Godstransport som EN ikon (DVHR S|L|F) på framsidan.\n• Sparar två licensfält på framsidan\n• Bladet \"Nekad\" visar fortfarande alla tre separat, så man ser vilken som saknas",
+  "gui.expiry": "Erbjudanden går ut",
+  "tip.expiry": "Circle Haul-erbjudanden som inte tas går ut efter ett inställbart antal speltimmar.\n• Uppdraget blir åter det ursprungliga vanliga uppdraget med samma vagnar\n• Erbjudandebladet visar hur länge det gäller\n• Tagna uppdrag går aldrig ut",
+  "gui.expiryhours": "Erbjudande gäller (speltimmar)",
+  "tip.expiryhours": "Hur länge ett Circle Haul-erbjudande ligger kvar på tavlan.\n• Nu: {0} h speltid\n• Sömn / snabbspolning räknas också",
+  "offer.until": "Erbjudandet gäller till {0}.",
+  "gui.mincars": "Minsta antal vagnar per uppdrag",
+  "tip.mincars": "Vanliga uppdrag med färre vagnar blir aldrig en Circle Haul.\n• Nu: minst {0} vagnar"
 }

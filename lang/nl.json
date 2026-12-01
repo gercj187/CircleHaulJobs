@@ -58,5 +58,12 @@
   "tip.debug": "Schrijft uitgebreide meldingen naar het UMM-logboek (opdrachten, omzettingen, multiplayer).\n• Alleen aanzetten om te testen",
   "tip.staysvanilla": "blijft normale opdracht",
   "gui.combineicon": "Gecombineerd icoon voor de basislicenties",
-  "tip.combineicon": "Toont Rangeren, Logistiek transport en Vrachttransport als ÉÉN icoon (DVHR S|L|F) op het voorblad.\n• Bespaart twee licentievakken op het voorblad\n• Het blad \"Geweigerd\" toont alle drie nog apart, zodat je ziet welke ontbreekt"
+  "tip.combineicon": "Toont Rangeren, Logistiek transport en Vrachttransport als ÉÉN icoon (DVHR S|L|F) op het voorblad.\n• Bespaart twee licentievakken op het voorblad\n• Het blad \"Geweigerd\" toont alle drie nog apart, zodat je ziet welke ontbreekt",
+  "gui.expiry": "Aanbiedingen verlopen",
+  "tip.expiry": "Niet aangenomen Circle Haul-aanbiedingen verlopen na een instelbaar aantal speluren.\n• De opdracht wordt weer de oorspronkelijke normale opdracht met dezelfde wagons\n• Het aanbiedingsblad toont tot wanneer het geldig is\n• Aangenomen opdrachten verlopen nooit",
+  "gui.expiryhours": "Aanbieding geldig (speluren)",
+  "tip.expiryhours": "Hoe lang een Circle Haul-aanbieding op het bord blijft.\n• Nu: {0} u speltijd\n• Slapen / tijd vooruitspoelen telt mee",
+  "offer.until": "Aanbieding geldig tot {0}.",
+  "gui.mincars": "Minimaal aantal wagons per opdracht",
+  "tip.mincars": "Normale opdrachten met minder wagons worden nooit een Circle Haul.\n• Nu: minstens {0} wagons"
 }

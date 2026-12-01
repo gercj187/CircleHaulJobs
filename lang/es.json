@@ -58,5 +58,12 @@
   "tip.debug": "Escribe mensajes detallados en el registro de UMM (trabajos creados, conversiones, multijugador).\n• Activar solo para pruebas",
   "tip.staysvanilla": "sigue siendo trabajo normal",
   "gui.combineicon": "Icono combinado para las licencias básicas",
-  "tip.combineicon": "Muestra Maniobras, Transporte logístico y Transporte de carga como UN icono (DVHR S|L|F) en la portada.\n• Ahorra dos casillas de licencia en la portada\n• La hoja «Denegado» sigue mostrando las tres por separado, para ver cuál falta"
+  "tip.combineicon": "Muestra Maniobras, Transporte logístico y Transporte de carga como UN icono (DVHR S|L|F) en la portada.\n• Ahorra dos casillas de licencia en la portada\n• La hoja «Denegado» sigue mostrando las tres por separado, para ver cuál falta",
+  "gui.expiry": "Las ofertas caducan",
+  "tip.expiry": "Las ofertas Circle Haul no aceptadas caducan tras un número ajustable de horas de juego.\n• El trabajo vuelve a ser el trabajo normal original con los mismos vagones\n• La hoja de oferta muestra hasta cuándo es válida\n• Los trabajos ya aceptados nunca caducan",
+  "gui.expiryhours": "Oferta válida (horas de juego)",
+  "tip.expiryhours": "Cuánto tiempo permanece una oferta Circle Haul en el tablón.\n• Actual: {0} h de juego\n• Dormir / adelantar el tiempo también cuenta",
+  "offer.until": "Oferta válida hasta las {0}.",
+  "gui.mincars": "Mínimo de vagones por trabajo",
+  "tip.mincars": "Los trabajos normales con menos vagones nunca se convierten en Circle Haul.\n• Actual: al menos {0} vagones"
 }

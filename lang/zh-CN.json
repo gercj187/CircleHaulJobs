@@ -58,5 +58,12 @@
   "tip.debug": "在 UMM 日志中写入详细信息（生成任务、转换、多人游戏）。\n• 仅在测试时开启",
   "tip.staysvanilla": "保持普通任务",
   "gui.combineicon": "基础执照合并图标",
-  "tip.combineicon": "在任务封面上把调车、物流运输和货运显示为一个图标（DVHR S|L|F）。\n• 在封面上节省两个执照位置\n• “拒绝”页仍分别列出这三项，可以看出缺少哪一项"
+  "tip.combineicon": "在任务封面上把调车、物流运输和货运显示为一个图标（DVHR S|L|F）。\n• 在封面上节省两个执照位置\n• “拒绝”页仍分别列出这三项，可以看出缺少哪一项",
+  "gui.expiry": "任务邀约会过期",
+  "tip.expiry": "未接取的 Circle Haul 邀约会在设定的游戏小时数后过期。\n• 任务会变回原来使用相同车厢的普通任务\n• 邀约单会显示有效截止时间\n• 已接取的任务永不过期",
+  "gui.expiryhours": "邀约有效期（游戏小时）",
+  "tip.expiryhours": "Circle Haul 邀约在任务板上保留多久。\n• 当前：游戏时间 {0} 小时\n• 睡觉 / 快进时间同样计入",
+  "offer.until": "邀约有效至 {0}。",
+  "gui.mincars": "每个任务的最少车厢数",
+  "tip.mincars": "车厢更少的普通任务永远不会变成 Circle Haul。\n• 当前：至少 {0} 节车厢"
 }

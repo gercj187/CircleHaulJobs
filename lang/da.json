@@ -58,5 +58,12 @@
   "tip.debug": "Skriver detaljerede beskeder i UMM-loggen (opgaver, omdannelser, multiplayer).\n• Slå kun til ved test",
   "tip.staysvanilla": "forbliver normal opgave",
   "gui.combineicon": "Kombineret ikon for grundlicenserne",
-  "tip.combineicon": "Viser Rangering, Logistisk transport og Godstransport som ÉT ikon (DVHR S|L|F) på forsiden.\n• Sparer to licensfelter på forsiden\n• \"Afvist\"-arket viser stadig alle tre hver for sig, så man kan se, hvilken der mangler"
+  "tip.combineicon": "Viser Rangering, Logistisk transport og Godstransport som ÉT ikon (DVHR S|L|F) på forsiden.\n• Sparer to licensfelter på forsiden\n• \"Afvist\"-arket viser stadig alle tre hver for sig, så man kan se, hvilken der mangler",
+  "gui.expiry": "Tilbud udløber",
+  "tip.expiry": "Circle Haul-tilbud, der ikke tages, udløber efter et indstilleligt antal spiltimer.\n• Opgaven bliver igen den oprindelige normale opgave med de samme vogne\n• Tilbudsarket viser, hvor længe det gælder\n• Påtagne opgaver udløber aldrig",
+  "gui.expiryhours": "Tilbud gælder (spiltimer)",
+  "tip.expiryhours": "Hvor længe et Circle Haul-tilbud bliver på tavlen.\n• Nu: {0} t spiltid\n• Søvn / spoling af tiden tæller med",
+  "offer.until": "Tilbud gælder til kl. {0}.",
+  "gui.mincars": "Mindste antal vogne pr. opgave",
+  "tip.mincars": "Normale opgaver med færre vogne bliver aldrig til en Circle Haul.\n• Nu: mindst {0} vogne"
 }

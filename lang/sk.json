@@ -58,5 +58,12 @@
   "tip.debug": "Zapisuje podrobné správy do logu UMM (zákazky, prevody, multiplayer).\n• Zapínaj len na testovanie",
   "tip.staysvanilla": "zostane bežnou zákazkou",
   "gui.combineicon": "Kombinovaná ikona základných licencií",
-  "tip.combineicon": "Zobrazí Posun, Logistickú prepravu a Nákladnú prepravu ako JEDNU ikonu (DVHR S|L|F) na titulnej strane.\n• Ušetrí dve licenčné polia na titulnej strane\n• List „Zamietnuté“ ďalej uvádza všetky tri zvlášť, takže vidno, ktorá chýba"
+  "tip.combineicon": "Zobrazí Posun, Logistickú prepravu a Nákladnú prepravu ako JEDNU ikonu (DVHR S|L|F) na titulnej strane.\n• Ušetrí dve licenčné polia na titulnej strane\n• List „Zamietnuté“ ďalej uvádza všetky tri zvlášť, takže vidno, ktorá chýba",
+  "gui.expiry": "Ponuky vypršia",
+  "tip.expiry": "Neprijaté ponuky Circle Haul vypršia po nastaviteľnom počte herných hodín.\n• Zákazka sa opäť stane pôvodnou bežnou zákazkou s rovnakými vozňami\n• List ponuky ukazuje, dokedy platí\n• Prijaté zákazky nikdy nevypršia",
+  "gui.expiryhours": "Ponuka platí (herné hodiny)",
+  "tip.expiryhours": "Ako dlho zostane ponuka Circle Haul na tabuli.\n• Teraz: {0} h herného času\n• Spánok / pretočenie času sa počíta",
+  "offer.until": "Ponuka platí do {0}.",
+  "gui.mincars": "Minimálny počet vozňov v zákazke",
+  "tip.mincars": "Bežné zákazky s menším počtom vozňov sa nikdy nestanú Circle Haul.\n• Teraz: aspoň {0} vozňov"
 }
