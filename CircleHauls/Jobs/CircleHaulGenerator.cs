@@ -252,18 +252,17 @@ namespace CircleHauls.Jobs
             float trainLength = CarSpawner.Instance.GetTotalCarsLength(cars, true);
 
             // Ankommende Züge enden IMMER auf einem Einfahrgleis (I) in A – nie auf S-Gleisen.
-            // Ist keins frei, trotzdem das I-Gleis mit dem meisten Platz (Persistenz-Mods erlauben das Ausweichen auf I/O).
+            // Nur ein I-Gleis mit genug freiem Platz für den ganzen Zug (wird mit dem Auftrag reserviert).
+            // Ist keins frei, entsteht KEIN Zugumlauf – sonst wäre der Auftrag ohne Ausweich-Mod (PersistentCars) nicht abgebbar.
             var yto = YardTracksOrganizer.Instance;
-            var inTracks = scA.logicStation.yard.TransferInTracks.Where(t => t != null).ToList();
-            if (inTracks.Count == 0) { PopulateWhy = "kein Einfahrgleis (I) in " + scA.stationInfo.YardID; return null; }
-            var returnCandidates = yto.FilterOutTracksWithoutRequiredFreeSpace(inTracks.Where(t => t != startTrack).ToList(), trainLength);
-            Track returnTrack;
-            if (returnCandidates.Count > 0) returnTrack = Pick(returnCandidates);
-            else
+            var inTracks = scA.logicStation.yard.TransferInTracks.Where(t => t != null && t != startTrack).ToList();
+            var returnCandidates = yto.FilterOutTracksWithoutRequiredFreeSpace(inTracks, trainLength);
+            if (returnCandidates.Count == 0)
             {
-                returnTrack = inTracks.OrderByDescending(t => yto.GetFreeSpaceOnTrack(t)).First();
-                CircleHaulsMain.Log($"Kein freies Einfahrgleis in {scA.stationInfo.YardID} – Rückkehr auf {returnTrack.ID} (meisten Platz)");
+                PopulateWhy = $"kein freies Einfahrgleis (I) in {scA.stationInfo.YardID} für {trainLength:0} m";
+                return null;
             }
+            var returnTrack = Pick(returnCandidates);
 
             var carTypes = liveries.Select(l => l.parentType).Where(t => t != null).Distinct().ToList();
             if (!LicensesOk(spec, outCargo, backCargo, carTypes, count, out var licenseFlags))
