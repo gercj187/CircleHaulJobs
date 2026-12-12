@@ -8,12 +8,11 @@
     <Nullable>disable</Nullable>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <!-- DLL landet direkt in ..\build, von dort packt package.ps1 -->
+    <!-- DLL landet direkt in ..\build, von dort packen build.ps1/update.ps1 -->
     <OutputPath>..\build\</OutputPath>
     <DebugType>none</DebugType>
 
-    <!-- Pfad zum Spiel – bei Bedarf anpassen -->
-    <DvManaged>S:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed</DvManaged>
+    <!-- Spielpfad ($(DvManaged)) wird automatisch in ..\Directory.Build.props gesucht -->
   </PropertyGroup>
 
   <!-- WICHTIG: Diese DLL darf KEINE Referenz auf MultiplayerAPI.dll haben – sonst scheitert UMMs GetTypes(),
