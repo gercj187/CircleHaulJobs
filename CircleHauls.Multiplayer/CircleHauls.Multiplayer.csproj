@@ -17,10 +17,8 @@
     <OutputPath>..\build\</OutputPath>
     <DebugType>none</DebugType>
 
-    <!-- Pfade – bei Bedarf anpassen -->
-    <DvManaged>S:\SteamLibrary\steamapps\common\Derail Valley\DerailValley_Data\Managed</DvManaged>
-    <!-- MultiplayerAPI.dll aus der installierten Multiplayer-Mod (ggf. Mods.inactive\Multiplayer) -->
-    <DvMultiplayer>$(DvManaged)\..\..\Mods\Multiplayer</DvMultiplayer>
+    <!-- Spielpfad ($(DvManaged)) und Multiplayer-Mod ($(DvMultiplayer), Mods oder Mods.inactive)
+         werden automatisch in ..\Directory.Build.props gesucht -->
   </PropertyGroup>
 
   <ItemGroup>
